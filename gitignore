@@ -1,0 +1,38 @@
+cd ~/todo_with_categories
+
+# 1. Buat file .gitignore
+nano .gitignore
+# isi:
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# SQLite database
+*.db
+
+# Environment variables
+.env
+
+# 2. Inisialisasi Git
+git init
+
+# 3. Tambahkan semua file ke staging (kecuali yang ada di .gitignore)
+git add .
+
+# 4. Commit pertama
+git commit -m "First commit - Todo List Flask"
+
+# 5. Ganti branch ke main
+git branch -M main
+
+# 6. Hubungkan ke repo GitHub kamu
+git remote add origin https://github.com/adlyalhadi/adlyalhadi.git
+
+# 7. Upload ke GitHub
+git push -u origin main
+

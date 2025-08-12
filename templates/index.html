@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List dengan Kategori</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Todo List</h1>
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Nama tugas" required>
+        <select name="category" required>
+            <option value="">Pilih kategori</option>
+            <option value="Pekerjaan">Pekerjaan</option>
+            <option value="Pribadi">Pribadi</option>
+            <option value="Belanja">Belanja</option>
+        </select>
+        <button type="submit">Tambah</button>
+    </form>
+
+    <table border="1" cellpadding="10" cellspacing="0" style="width: 100%; max-width: 600px; margin: auto;">
+        <thead>
+            <tr>
+                <th>No.</th>
+                <th>Tugas</th>
+                <th>Kategori</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr style="background-color: {{ '#d3ffd3' if task['done'] else 'white' }};">
+                <td>{{ loop.index }}</td>
+                <td style="text-decoration: {{ 'line-through' if task['done'] else 'none' }}">{{ task['task'] }}</td>
+                <td>{{ task['category'] }}</td>
+                <td>{{ 'Selesai' if task['done'] else 'Belum selesai' }}</td>
+                <td>
+                    {% if not task['done'] %}
+                        <a href="{{ url_for('done', task_id=task['id']) }}">✔ Selesai</a>
+                    {% endif %}
+                    <a href="{{ url_for('delete', task_id=task['id']) }}">❌ Hapus</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5" style="text-align:center;">Belum ada tugas</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
+
